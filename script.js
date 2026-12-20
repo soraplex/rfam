@@ -1,20 +1,40 @@
-// Safe rendering function to prevent XSS attacks
+// Safely render HTML without innerHTML
 function safeRender(selector, htmlString) {
   const targetElement = document.querySelector(selector);
 
-  // Sanitize first
-  const clean = DOMPurify.sanitize(htmlString);
+  if (!targetElement) {
+    throw new Error(`Element not found: ${selector}`);
+  }
 
-  // Always use innerHTML — setHTML does not exist
-  targetElement.innerHTML = clean;
+  // Sanitize HTML and return a DocumentFragment
+  const cleanFragment = DOMPurify.sanitize(htmlString, {
+    USE_PROFILES: { html: true },
+    RETURN_DOM_FRAGMENT: true,
+  });
+
+  // Replace existing content with sanitized nodes
+  targetElement.replaceChildren(cleanFragment);
 }
 
-// Load header safely
-fetch("header.html")
-  .then((response) => response.text())
-  .then((data) => safeRender("#header-container", data));
+// Load HTML components
+async function loadHTML(file, selector) {
+  try {
+    const response = await fetch(file);
 
-// Load main content safely
-fetch("article.html")
-  .then((response) => response.text())
-  .then((data) => safeRender("#content-container", data));
+    if (!response.ok) {
+      throw new Error(`Failed to load ${file}: ${response.status}`);
+    }
+
+    const htmlString = await response.text();
+
+    safeRender(selector, htmlString);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Load header
+loadHTML("header.html", "#header-container");
+
+// Load main content
+loadHTML("article.html", "#content-container");
