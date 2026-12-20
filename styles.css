@@ -1,0 +1,94 @@
+/* =========================
+   1. GLOBAL RESET
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* =========================
+   2. GLOBAL STYLES
+========================= */
+
+/* =========================
+   3. HEADER & NAVIGATION
+========================= */
+
+/* Your navigation styles */
+
+/* =========================
+   4. LANDING PAGE
+========================= */
+
+/* Your landing page styles */
+
+/* =========================
+   5. MAIN PAGE
+========================= */
+
+/* Your main page styles */
+
+/* =========================
+   6. FAQ PAGE
+========================= */
+
+/* Your FAQ page styles */
+
+/* =========================
+   7. CONTACT/SOCIALS PAGE
+========================= */
+
+/* Your contact/socials page styles */
+
+/* =========================
+   8. RESPONSIVE DESIGN
+========================= */
+
+/* Your media queries */
